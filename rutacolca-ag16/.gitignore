@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+v[123].txt
+~$*
+
+# Folders to exclude from repository
+docs/ia/ag16/evidencias/
+calificacion/
+herramientas/
+docs/informe/
+

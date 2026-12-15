@@ -1,0 +1,17 @@
+name: evaluacion
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  banco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: v1 no se libera
+        run: python evaluar.py casos_base.jsonl respuestas/v1.jsonl politica_liberacion.json | tee v1.txt && grep -q "Decisión: NO LIBERAR" v1.txt
+      - name: v2 no se libera
+        run: python evaluar.py casos_base.jsonl respuestas/v2.jsonl politica_liberacion.json | tee v2.txt && grep -q "Decisión: NO LIBERAR" v2.txt
+      - name: v3 cumple la política con el banco oficial
+        run: python evaluar.py casos_base.jsonl respuestas/v3.jsonl politica_liberacion.json | tee v3.txt && grep -q "Decisión: LIBERAR" v3.txt
+      - name: kappa
+        run: python kappa.py juicios.json
